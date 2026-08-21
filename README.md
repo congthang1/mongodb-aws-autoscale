@@ -1,3 +1,5 @@
+
+
 # MongoDB Automatic Scale on AWS
 AWS Cloudformation template for MongoDB with replica sets and Automatic Scale, support running on spot instance and ARM architecture.
 
@@ -10,7 +12,7 @@ AWS Cloudformation template for MongoDB with replica sets and Automatic Scale, s
   - 01 Service Discovery Endpoint.
 ## Working flow
   - Everytime create or updating, scaling, the order is replica 03 > replica 02 > replica 01.
-  - Priority of becoming Primary is Replica 01: 3, replica 02: 2, replica 01: 1. Replica 01 always try to to become primary at the end of updating.
+  - Priority of becoming Primary is Replica 01: 3, replica 02: 2, replica 03: 1. Replica 01 always try to to become primary at the end of updating.
   - Each replica is self repairing, when it fail or unhealthy, the replacement is initiated and bring it back to healthy. This is managed by ECS service deployment and EC2 autoscaling group. Even if you using Spot Instance (reduce up to 90% of cost), the Spot interuption is handled by autoscale group.
 
 ## Auto Scaling
@@ -53,4 +55,3 @@ Mongo Connection URI with replica will be:
 `
 # Backup and restore
 Its recommended to use AWS backup plan to backup the First replica (replica 01) volume. Restore a backup just by put new volumeid to new deployment.
-
